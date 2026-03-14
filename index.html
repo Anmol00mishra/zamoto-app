@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zamoto - Order Food Online</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Background Video -->
+    <video autoplay muted loop class="video-bg">
+        <source src="zamoto.mp4" type="video/mp4">
+    </video>
+
+    <header>
+        <div class="logo">
+            <img src="zamoto.png" alt="Zamoto Logo">
+        </div>
+
+        <nav>
+            <ul>
+                <li><a href="#">Investor Relations</a></li>
+                <li><a href="#">Add Restaurant</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="signup.html">Signup</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="my-orders.html">My Orders</a></li>
+                <li><a href="#" onclick="openCart()">🛒 Cart (<span id="cart-count">0</span>)</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- CART PANEL -->
+    <div class="cart-box" id="cartBox">
+        <h2>Your Cart</h2>
+        <ul id="cart-items"></ul>
+        <p>Total: ₹<span id="cart-total">0</span></p>
+
+        <div class="delivery-form">
+            <h3>Delivery Details</h3>
+            <input type="text" id="customer-name" placeholder="Enter your name">
+            <input type="text" id="customer-phone" placeholder="Enter mobile number">
+            <textarea id="customer-address" placeholder="Enter delivery address"></textarea>
+        </div>
+
+        <h3>Select Payment Method</h3>
+        <div class="payment-options">
+            <label><input type="radio" name="payment" value="cod"> Cash on Delivery</label>
+            <label><input type="radio" name="payment" value="upi"> UPI Payment</label>
+        </div>
+
+        <div class="cart-buttons">
+            <button onclick="placeOrder()">Order Now</button>
+            <button type="button" onclick="closeCart()">Close</button>
+        </div>
+    </div>
+
+    <main>
+        <img class="main-logo" src="zamoto.png" alt="Zamoto">
+        <p class="tagline">Discover the best food and drinks in Hardoi</p>
+
+        <!-- SEARCH BAR -->
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search for restaurant, cuisine or a dish">
+            <button type="button" id="searchBtn">🔍</button>
+        </div>
+        <ul id="suggestions"></ul>
+    </main>
+
+    <!-- CATEGORY FILTER SECTION -->
+    <section class="category-section">
+        <h2>Browse by Category</h2>
+        <div class="category-buttons">
+            <button class="filter-btn active" data-category="All">All</button>
+            <button class="filter-btn" data-category="fastfood">Fast Food</button>
+            <button class="filter-btn" data-category="indian">Indian</button>
+            <button class="filter-btn" data-category="chinese">Chinese</button>
+            <button class="filter-btn" data-category="southindian">South Indian</button>
+            <button class="filter-btn" data-category="snacks">Snacks</button>
+        </div>
+    </section>
+
+    <!-- FOOD SECTION -->
+    <section class="food-section">
+        <h2>Popular Foods</h2>
+        <div class="food-container">
+
+            <!-- PIZZA -->
+            <div class="food-card" data-name="Pizza" data-category="fastfood">
+                <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38" alt="Pizza">
+                <h3>Pizza</h3>
+                <div class="food-meta">
+                    <span>⭐ 4.3</span>
+                    <span>25 mins</span>
+                    <span>Free Delivery</span>
+                </div>
+                <p>₹199</p>
+                <button
+                    onclick="addToCart('Pizza',199,'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38')">Add
+                    to Cart</button>
+            </div>
+
+            <!-- BURGER -->
+            <div class="food-card" data-name="Burger" data-category="fastfood">
+                <img src="https://images.unsplash.com/photo-1550547660-d9450f859349" alt="Burger">
+                <h3>Burger</h3>
+                <div class="food-meta">
+                    <span>⭐ 4.2</span>
+                    <span>20 mins</span>
+                    <span>Free Delivery</span>
+                </div>
+                <p>₹149</p>
+                <button
+                    onclick="addToCart('Burger',149,'https://images.unsplash.com/photo-1550547660-d9450f859349')">Add to
+                    Cart</button>
+            </div>
+
+            <!-- BIRYANI -->
+            <div class="food-card" data-name="Biryani" data-category="indian">
+                <img src="biryani.jpg" alt="Biryani">
+                <h3>Biryani</h3>
+                <div class="food-meta">
+                    <span>⭐ 4.6</span>
+                    <span>35 mins</span>
+                    <span>Free Delivery</span>
+                </div>
+                <p>₹249</p>
+                <button
+                    onclick="addToCart('Biryani',249,'https://images.unsplash.com/photo-1604908176997-4312b6a02e6e')">Add
+                    to Cart</button>
+            </div>
+
+            <!-- MOMOS -->
+            <div class="food-card" data-name="Momos" data-category="snacks">
+                <img src="momos.jpg" alt="Momos">
+                <h3>Momos</h3>
+                <div class="food-meta">
+                    <span>⭐ 4.1</span>
+                    <span>18 mins</span>
+                    <span>Free Delivery</span>
+                </div>
+                <p>₹129</p>
+                <button
+                    onclick="addToCart('Momos',129,'https://images.unsplash.com/photo-1627498272912-b41b5b79d667')">Add
+                    to Cart</button>
+            </div>
+
+            <!-- DOSA -->
+            <div class="food-card" data-name="Dosa" data-category="southindian">
+                <img src="dosa.jpg" alt="Dosa">
+                <h3>Dosa</h3>
+                <div class="food-meta">
+                    <span>⭐ 4.4</span>
+                    <span>22 mins</span>
+                    <span>Free Delivery</span>
+                </div>
+                <p>₹99</p>
+                <button
+                    onclick="addToCart('Dosa',99,'https://images.unsplash.com/photo-1598133894009-fc1de54ab8d5')">Add to
+                    Cart</button>
+            </div>
+
+            <!-- PASTA -->
+            <div class="food-card" data-name="Pasta" data-category="fastfood">
+                <img src="pasta.jpg" alt="Pasta">
+                <h3>Pasta</h3>
+                <div class="food-meta">
+                    <span>⭐ 4.0</span>
+                    <span>28 mins</span>
+                    <span>Free Delivery</span>
+                </div>
+                <p>₹179</p>
+                <button
+                    onclick="addToCart('Pasta',179,'https://images.unsplash.com/photo-1606788075761-9e9f4e1e3d52')">Add
+                    to Cart</button>
+            </div>
+
+            <!-- SANDWICH -->
+            <div class="food-card" data-name="Sandwich" data-category="fastfood">
+                <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092" alt="Sandwich">
+                <h3>Sandwich</h3>
+                <div class="food-meta">
+                    <span>⭐ 4.1</span>
+                    <span>15 mins</span>
+                    <span>Free Delivery</span>
+                </div>
+                <p>₹119</p>
+                <button
+                    onclick="addToCart('Sandwich',119,'https://images.unsplash.com/photo-1600891964599-f61ba0e24092')">Add
+                    to Cart</button>
+            </div>
+
+            <!-- PANEER TIKKA -->
+            <div class="food-card" data-name="Paneer Tikka" data-category="indian">
+                <img src="paneer-tikka.webp" alt="Paneer Tikka">
+                <h3>Paneer Tikka</h3>
+                <div class="food-meta">
+                    <span>⭐ 4.5</span>
+                    <span>30 mins</span>
+                    <span>Free Delivery</span>
+                </div>
+                <p>₹199</p>
+                <button
+                    onclick="addToCart('Paneer Tikka',199,'https://images.unsplash.com/photo-1617196030964-81de785db3b5')">Add
+                    to Cart</button>
+            </div>
+
+            <!-- CHICKEN CURRY -->
+            <div class="food-card" data-name="Chicken Curry" data-category="indian">
+                <img src="chicken-curry.jpg" alt="Chicken Curry">
+                <h3>Chicken Curry</h3>
+                <div class="food-meta">
+                    <span>⭐ 4.7</span>
+                    <span>32 mins</span>
+                    <span>Free Delivery</span>
+                </div>
+                <p>₹259</p>
+                <button
+                    onclick="addToCart('Chicken Curry',259,'https://images.unsplash.com/photo-1604908176997-4312b6a02e6e')">Add
+                    to Cart</button>
+            </div>
+
+            <!-- FRIED RICE -->
+            <div class="food-card" data-name="Fried Rice" data-category="chinese">
+                <img src="fried-rice.jpg" alt="Fried Rice">
+                <h3>Fried Rice</h3>
+                <div class="food-meta">
+                    <span>⭐ 4.3</span>
+                    <span>24 mins</span>
+                    <span>Free Delivery</span>
+                </div>
+                <p>₹149</p>
+                <button
+                    onclick="addToCart('Fried Rice',149,'https://images.unsplash.com/photo-1605471347767-7b0b3d3cfa99')">Add
+                    to Cart</button>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        Copyright © 2026 | All Rights Reserved
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
