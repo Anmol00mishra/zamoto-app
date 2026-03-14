@@ -1,0 +1,2 @@
+# zamoto-app
+clone zamoto
